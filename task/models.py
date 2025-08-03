@@ -5,7 +5,8 @@ from django.db import models
 class Employee(models.Model):
     name = models.CharField(max_length=150)
     email= models.EmailField(max_length=250,unique = True)
-
+    def __str__(self):
+        return self.name
 class Task(models.Model):
     project = models.ForeignKey('Project', on_delete=models.CASCADE, default=1)
     assigned_to = models.ManyToManyField(Employee) 
