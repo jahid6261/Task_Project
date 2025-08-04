@@ -1,6 +1,6 @@
 
 from django.urls import path
-from task.views import manager_dashboard,user_dashboard,test,create_task
+from task.views import manager_dashboard,user_dashboard,test,create_task,view_task
 
 urlpatterns = [
       path('manager-dashboard/', manager_dashboard),
@@ -8,7 +8,12 @@ urlpatterns = [
 
 
     path('test/',test),
-    path('create-task/',create_task)
+    path('create-task/',create_task),
+    path('view_task/',view_task)
+
+
+
+
 ]
     
     

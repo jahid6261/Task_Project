@@ -1,6 +1,5 @@
 from django.db import models
 
-# Create your models here.
 
 class Employee(models.Model):
     name = models.CharField(max_length=150)
@@ -8,6 +7,11 @@ class Employee(models.Model):
     def __str__(self):
         return self.name
 class Task(models.Model):
+    STATUS_CHOICES =[
+        ('PENDING','pending'),
+        ('IN_PROGRESS','IN Progress'),
+        ('COMPLETED','Completed'),
+    ]
     project = models.ForeignKey('Project', on_delete=models.CASCADE, default=1)
     assigned_to = models.ManyToManyField(Employee) 
 
@@ -16,13 +20,18 @@ class Task(models.Model):
     title = models.CharField(max_length=250 )
     description = models.TextField()
     due_date = models.DateField()
+    status = models.CharField(
+        max_length=20,choices=STATUS_CHOICES,default=
+        'PENDING')
     is_completed = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    
 
-    # one to one 
-    #one to many
-    # many to many
+    def __str__(self):
+        return self.title
+
+ 
 
 class TaskDetail(models.Model):
     HIGH='H'
@@ -33,14 +42,21 @@ class TaskDetail(models.Model):
         (MEDIUM, 'meduim'),
         (LOW,'low')
     )
+   
 
     task= models.OneToOneField(Task,on_delete=models.CASCADE)
     assigned_to = models.CharField(max_length=250)
     priority=models.CharField(
-        max_length=1,choices=PRIORTY_OPTIONS,default=LOW
-    )
+        max_length=1,choices=PRIORTY_OPTIONS,default=LOW)
+    notes = models.TextField(blank=True,null=True)
+
+    def __str__(self):
+        return f'detail from task{self.task.title}'
+
+    
 
 
 class Project(models.Model) :
     name = models.CharField(max_length=250)
+    description= models.TextField(blank=True,null=True)
     start_date= models.DateField()   

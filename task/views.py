@@ -1,7 +1,9 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from task.forms import TaskForm,TaskModelForm
-from task.models import Employee,Task
+from task.forms import TaskForm, TaskModelForm
+from task.models import Employee, Task, TaskDetail, Project
+from datetime import date
+from django.db.models import Q, Count, Max, Min, Avg
 # Create your views here.
 
 def manager_dashboard(request):
@@ -57,3 +59,14 @@ def create_task(request):
     
     context = {'form':form} 
     return render(request,'task_form.html',context)
+
+
+def view_task(request):
+    task = Task.objects.all()
+    return render(request,'show_task.html',{'task':task})
+
+
+def view_task(request):
+    projects = Project.objects.annotate(
+        num_task=Count('task')).order_by('num_task')
+    return render(request, "show_task.html", {"projects": projects})
